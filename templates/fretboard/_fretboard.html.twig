@@ -1,0 +1,133 @@
+{# SVG Fretboard #}
+{% set svgWidth = 1400 %}
+{% set svgHeight = 200 %}
+{% set fretWidth = 60 %}
+{% set stringSpacing = 28 %}
+{% set startX = 40 %}
+{% set startY = 30 %}
+{% set nutWidth = 8 %}
+
+<svg
+    viewBox="0 0 {{ svgWidth }} {{ svgHeight }}"
+    class="w-full h-auto min-w-[1200px]"
+    xmlns="http://www.w3.org/2000/svg"
+>
+    <defs>
+        <linearGradient id="fretboardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#5D4E37"/>
+            <stop offset="50%" style="stop-color:#3D2E17"/>
+            <stop offset="100%" style="stop-color:#5D4E37"/>
+        </linearGradient>
+        <linearGradient id="fretGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#C0C0C0"/>
+            <stop offset="50%" style="stop-color:#E8E8E8"/>
+            <stop offset="100%" style="stop-color:#C0C0C0"/>
+        </linearGradient>
+    </defs>
+
+    {# Fretboard background #}
+    <rect
+        x="{{ startX }}"
+        y="{{ startY - 10 }}"
+        width="{{ (fretCount + 1) * fretWidth }}"
+        height="{{ (stringCount - 1) * stringSpacing + 20 }}"
+        fill="url(#fretboardGradient)"
+        rx="4"
+    />
+
+    {# Nut #}
+    <rect
+        x="{{ startX }}"
+        y="{{ startY - 5 }}"
+        width="{{ nutWidth }}"
+        height="{{ (stringCount - 1) * stringSpacing + 10 }}"
+        fill="#FFFFF0"
+        rx="2"
+    />
+
+    {# Fret lines #}
+    {% for fret in 1..fretCount %}
+        <line
+            x1="{{ startX + fret * fretWidth }}"
+            y1="{{ startY - 5 }}"
+            x2="{{ startX + fret * fretWidth }}"
+            y2="{{ startY + (stringCount - 1) * stringSpacing + 5 }}"
+            stroke="url(#fretGradient)"
+            stroke-width="4"
+        />
+    {% endfor %}
+
+    {# Fret markers #}
+    {% for marker in fretMarkers %}
+        {% if marker in doubleFretMarkers %}
+            <circle
+                cx="{{ startX + (marker - 0.5) * fretWidth }}"
+                cy="{{ startY + stringSpacing - 5 }}"
+                r="6"
+                class="fret-marker"
+            />
+            <circle
+                cx="{{ startX + (marker - 0.5) * fretWidth }}"
+                cy="{{ startY + (stringCount - 2) * stringSpacing + 5 }}"
+                r="6"
+                class="fret-marker"
+            />
+        {% else %}
+            <circle
+                cx="{{ startX + (marker - 0.5) * fretWidth }}"
+                cy="{{ startY + ((stringCount - 1) / 2) * stringSpacing }}"
+                r="6"
+                class="fret-marker"
+            />
+        {% endif %}
+    {% endfor %}
+
+    {# Fret numbers #}
+    {% for fret in 0..fretCount %}
+        {% if fret == 0 or fret in fretMarkers %}
+            <text
+                x="{{ startX + (fret == 0 ? 0 : (fret - 0.5) * fretWidth) }}"
+                y="{{ startY + (stringCount - 1) * stringSpacing + 30 }}"
+                fill="#9CA3AF"
+                text-anchor="middle"
+                font-size="12"
+            >{{ fret }}</text>
+        {% endif %}
+    {% endfor %}
+
+    {# Strings #}
+    {% for string in 1..stringCount %}
+        {% set stringWeight = 1 + (stringCount - string) * 0.3 %}
+        <line
+            x1="{{ startX }}"
+            y1="{{ startY + (string - 1) * stringSpacing }}"
+            x2="{{ startX + (fretCount + 1) * fretWidth }}"
+            y2="{{ startY + (string - 1) * stringSpacing }}"
+            stroke="#D4D4D8"
+            stroke-width="{{ stringWeight }}"
+        />
+    {% endfor %}
+
+    {# Note positions #}
+    {% for position in positions %}
+        {% set noteX = startX + (position.fretNumber == 0 ? -15 : (position.fretNumber - 0.5) * fretWidth) %}
+        {% set noteY = startY + (position.stringNumber - 1) * stringSpacing %}
+
+        <g class="note-indicator">
+            <circle
+                cx="{{ noteX }}"
+                cy="{{ noteY }}"
+                r="12"
+                class="{{ position.isRoot ? 'note-root' : 'note-scale' }}"
+            />
+            <text
+                x="{{ noteX }}"
+                y="{{ noteY + 4 }}"
+                fill="white"
+                text-anchor="middle"
+                font-size="10"
+                font-weight="bold"
+            >{{ position.note.name }}</text>
+        </g>
+    {% endfor %}
+</svg>

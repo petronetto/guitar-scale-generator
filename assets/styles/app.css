@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .fretboard-container {
+        @apply bg-gradient-to-b from-amber-900 to-amber-950 rounded-lg p-4;
+    }
+
+    .fret-marker {
+        @apply fill-gray-600;
+    }
+
+    .string-line {
+        @apply stroke-gray-300;
+    }
+
+    .fret-line {
+        @apply stroke-gray-400;
+    }
+
+    .note-indicator {
+        @apply cursor-pointer transition-transform hover:scale-110;
+    }
+
+    .note-root {
+        @apply fill-red-500;
+    }
+
+    .note-scale {
+        @apply fill-blue-500;
+    }
+
+    .selector-container {
+        @apply bg-gray-800 rounded-lg p-4 shadow-lg;
+    }
+
+    .select-input {
+        @apply bg-gray-700 text-white border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500;
+    }
+}
