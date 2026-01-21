@@ -1,11 +1,13 @@
 {# SVG Fretboard #}
-{% set svgWidth = 1400 %}
-{% set svgHeight = 200 %}
+{% set svgWidth = 1500 %}
+{% set svgHeight = 220 %}
 {% set fretWidth = 60 %}
+{% set nutAreaWidth = 50 %}
 {% set stringSpacing = 28 %}
-{% set startX = 40 %}
+{% set startX = 60 %}
 {% set startY = 30 %}
-{% set nutWidth = 8 %}
+{% set nutWidth = 6 %}
+{% set fretboardHeight = (stringCount - 1) * stringSpacing + 20 %}
 
 <svg
     viewBox="0 0 {{ svgWidth }} {{ svgHeight }}"
@@ -18,99 +20,123 @@
             <stop offset="50%" style="stop-color:#3D2E17"/>
             <stop offset="100%" style="stop-color:#5D4E37"/>
         </linearGradient>
+        <linearGradient id="fretCellGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#4A3728"/>
+            <stop offset="50%" style="stop-color:#3A2718"/>
+            <stop offset="100%" style="stop-color:#4A3728"/>
+        </linearGradient>
         <linearGradient id="fretGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color:#C0C0C0"/>
-            <stop offset="50%" style="stop-color:#E8E8E8"/>
-            <stop offset="100%" style="stop-color:#C0C0C0"/>
+            <stop offset="0%" style="stop-color:#888"/>
+            <stop offset="50%" style="stop-color:#CCC"/>
+            <stop offset="100%" style="stop-color:#888"/>
         </linearGradient>
     </defs>
+
+    {# Nut area background (fret 0) #}
+    <rect
+        x="{{ startX - nutAreaWidth }}"
+        y="{{ startY - 10 }}"
+        width="{{ nutAreaWidth }}"
+        height="{{ fretboardHeight }}"
+        fill="#2D2D2D"
+        rx="4"
+    />
 
     {# Fretboard background #}
     <rect
         x="{{ startX }}"
         y="{{ startY - 10 }}"
-        width="{{ (fretCount + 1) * fretWidth }}"
-        height="{{ (stringCount - 1) * stringSpacing + 20 }}"
+        width="{{ fretCount * fretWidth + 10 }}"
+        height="{{ fretboardHeight }}"
         fill="url(#fretboardGradient)"
         rx="4"
     />
 
+    {# Fret cells - alternating shading for visual clarity #}
+    {% for fret in 1..fretCount %}
+        <rect
+            x="{{ startX + (fret - 1) * fretWidth }}"
+            y="{{ startY - 10 }}"
+            width="{{ fretWidth }}"
+            height="{{ fretboardHeight }}"
+            fill="{{ fret is odd ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.05)' }}"
+        />
+    {% endfor %}
+
     {# Nut #}
     <rect
-        x="{{ startX }}"
+        x="{{ startX - 3 }}"
         y="{{ startY - 5 }}"
         width="{{ nutWidth }}"
         height="{{ (stringCount - 1) * stringSpacing + 10 }}"
         fill="#FFFFF0"
-        rx="2"
+        rx="1"
     />
 
-    {# Fret lines #}
+    {# Fret wires (metal frets) #}
     {% for fret in 1..fretCount %}
-        <line
-            x1="{{ startX + fret * fretWidth }}"
-            y1="{{ startY - 5 }}"
-            x2="{{ startX + fret * fretWidth }}"
-            y2="{{ startY + (stringCount - 1) * stringSpacing + 5 }}"
-            stroke="url(#fretGradient)"
-            stroke-width="4"
+        <rect
+            x="{{ startX + fret * fretWidth - 2 }}"
+            y="{{ startY - 5 }}"
+            width="4"
+            height="{{ (stringCount - 1) * stringSpacing + 10 }}"
+            fill="url(#fretGradient)"
+            rx="1"
         />
     {% endfor %}
 
-    {# Fret markers #}
+    {# Fret markers (dots) #}
     {% for marker in fretMarkers %}
         {% if marker in doubleFretMarkers %}
             <circle
                 cx="{{ startX + (marker - 0.5) * fretWidth }}"
                 cy="{{ startY + stringSpacing - 5 }}"
-                r="6"
-                class="fret-marker"
+                r="5"
+                fill="#555"
             />
             <circle
                 cx="{{ startX + (marker - 0.5) * fretWidth }}"
                 cy="{{ startY + (stringCount - 2) * stringSpacing + 5 }}"
-                r="6"
-                class="fret-marker"
+                r="5"
+                fill="#555"
             />
         {% else %}
             <circle
                 cx="{{ startX + (marker - 0.5) * fretWidth }}"
                 cy="{{ startY + ((stringCount - 1) / 2) * stringSpacing }}"
-                r="6"
-                class="fret-marker"
+                r="5"
+                fill="#555"
             />
-        {% endif %}
-    {% endfor %}
-
-    {# Fret numbers #}
-    {% for fret in 0..fretCount %}
-        {% if fret == 0 or fret in fretMarkers %}
-            <text
-                x="{{ startX + (fret == 0 ? 0 : (fret - 0.5) * fretWidth) }}"
-                y="{{ startY + (stringCount - 1) * stringSpacing + 30 }}"
-                fill="#9CA3AF"
-                text-anchor="middle"
-                font-size="12"
-            >{{ fret }}</text>
         {% endif %}
     {% endfor %}
 
     {# Strings #}
     {% for string in 1..stringCount %}
-        {% set stringWeight = 1 + (stringCount - string) * 0.3 %}
+        {% set stringWeight = 1 + (stringCount - string) * 0.4 %}
         <line
-            x1="{{ startX }}"
+            x1="{{ startX - nutAreaWidth }}"
             y1="{{ startY + (string - 1) * stringSpacing }}"
-            x2="{{ startX + (fretCount + 1) * fretWidth }}"
+            x2="{{ startX + fretCount * fretWidth + 10 }}"
             y2="{{ startY + (string - 1) * stringSpacing }}"
-            stroke="#D4D4D8"
+            stroke="#B8B8B8"
             stroke-width="{{ stringWeight }}"
         />
     {% endfor %}
 
+    {# Fret numbers #}
+    {% for fret in 0..fretCount %}
+        <text
+            x="{{ fret == 0 ? startX - nutAreaWidth / 2 : startX + (fret - 0.5) * fretWidth }}"
+            y="{{ startY + (stringCount - 1) * stringSpacing + 28 }}"
+            fill="{{ fret in fretMarkers ? '#9CA3AF' : '#6B7280' }}"
+            text-anchor="middle"
+            font-size="{{ fret in fretMarkers ? '12' : '10' }}"
+        >{{ fret }}</text>
+    {% endfor %}
+
     {# Note positions #}
     {% for position in positions %}
-        {% set noteX = startX + (position.fretNumber == 0 ? -15 : (position.fretNumber - 0.5) * fretWidth) %}
+        {% set noteX = position.fretNumber == 0 ? startX - nutAreaWidth / 2 : startX + (position.fretNumber - 0.5) * fretWidth %}
         {% set noteY = startY + (position.stringNumber - 1) * stringSpacing %}
 
         <g class="note-indicator">
@@ -118,7 +144,7 @@
                 cx="{{ noteX }}"
                 cy="{{ noteY }}"
                 r="12"
-                class="{{ position.isRoot ? 'note-root' : 'note-scale' }}"
+                fill="{{ position.isRoot ? '#EF4444' : '#3B82F6' }}"
             />
             <text
                 x="{{ noteX }}"
