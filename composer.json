@@ -77,7 +77,13 @@
         "rector": "rector process --dry-run",
         "rector-fix": "rector process",
         "test": "phpunit",
-        "test-coverage": "phpunit --coverage-html coverage"
+        "test-coverage": "phpunit --coverage-html coverage",
+        "qa": [
+            "@test",
+            "@rector",
+            "@phpstan",
+            "@linter"
+        ]
     },
     "conflict": {
         "symfony/symfony": "*"
