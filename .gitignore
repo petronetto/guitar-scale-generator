@@ -23,9 +23,9 @@
 ###> phpunit/phpunit ###
 /phpunit.xml
 /.phpunit.cache/
+/.phpunit.result.cache
 ###< phpunit/phpunit ###
 
-phpunit.results.cache
 
 ###> friendsofphp/php-cs-fixer ###
 /.php-cs-fixer.php
