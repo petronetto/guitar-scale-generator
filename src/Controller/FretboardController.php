@@ -71,7 +71,7 @@ final class FretboardController extends AbstractController
             'stringCount' => $tuning->stringCount(),
             'scaleNotes' => array_map(
                 static fn (Note $n): string => $n->name(),
-                $scale->notes()
+                $scale->notes(),
             ),
         ];
     }

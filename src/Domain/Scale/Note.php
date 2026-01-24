@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Scale;
 
+use InvalidArgumentException;
+
 final readonly class Note
 {
     private const array NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -20,8 +22,8 @@ final readonly class Note
         $normalizedName = self::normalizeName($name);
         $index = array_search($normalizedName, self::NOTES, true);
 
-        if ($index === false) {
-            throw new \InvalidArgumentException("Invalid note name: {$name}");
+        if (false === $index) {
+            throw new InvalidArgumentException("Invalid note name: {$name}");
         }
 
         return new self($normalizedName, $index);

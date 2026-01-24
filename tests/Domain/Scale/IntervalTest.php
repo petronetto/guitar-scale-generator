@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Domain\Scale;
 
 use App\Domain\Scale\Interval;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -12,7 +13,7 @@ use PHPUnit\Framework\TestCase;
 final class IntervalTest extends TestCase
 {
     #[Test]
-    public function createsIntervalWithValidSemitones(): void
+    public function creates_interval_with_valid_semitones(): void
     {
         $interval = Interval::create(5);
 
@@ -20,7 +21,7 @@ final class IntervalTest extends TestCase
     }
 
     #[Test]
-    public function createsIntervalWithZeroSemitones(): void
+    public function creates_interval_with_zero_semitones(): void
     {
         $interval = Interval::create(0);
 
@@ -28,7 +29,7 @@ final class IntervalTest extends TestCase
     }
 
     #[Test]
-    public function createsIntervalWithMaxSemitones(): void
+    public function creates_interval_with_max_semitones(): void
     {
         $interval = Interval::create(11);
 
@@ -36,23 +37,23 @@ final class IntervalTest extends TestCase
     }
 
     #[Test]
-    public function throwsExceptionForNegativeSemitones(): void
+    public function throws_exception_for_negative_semitones(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         Interval::create(-1);
     }
 
     #[Test]
-    public function throwsExceptionForSemitonesAboveMax(): void
+    public function throws_exception_for_semitones_above_max(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         Interval::create(12);
     }
 
     #[Test]
-    public function equalsReturnsTrueForSameInterval(): void
+    public function equals_returns_true_for_same_interval(): void
     {
         $intervalOne = Interval::create(5);
         $intervalTwo = Interval::create(5);
@@ -61,7 +62,7 @@ final class IntervalTest extends TestCase
     }
 
     #[Test]
-    public function equalsReturnsFalseForDifferentIntervals(): void
+    public function equals_returns_false_for_different_intervals(): void
     {
         $intervalOne = Interval::create(5);
         $intervalTwo = Interval::create(7);
@@ -71,7 +72,7 @@ final class IntervalTest extends TestCase
 
     #[Test]
     #[DataProvider('validIntervalsProvider')]
-    public function createsAllValidIntervals(int $semitones): void
+    public function creates_all_valid_intervals(int $semitones): void
     {
         $interval = Interval::create($semitones);
 

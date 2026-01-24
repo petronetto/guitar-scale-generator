@@ -25,13 +25,13 @@ final class FretboardMapperTest extends TestCase
     }
 
     #[Test]
-    public function fretCountReturnsTwentyTwo(): void
+    public function fret_count_returns_twenty_two(): void
     {
         $this->assertSame(22, $this->mapper->fretCount());
     }
 
     #[Test]
-    public function fretMarkersReturnsExpectedPositions(): void
+    public function fret_markers_returns_expected_positions(): void
     {
         $markers = $this->mapper->fretMarkers();
 
@@ -39,7 +39,7 @@ final class FretboardMapperTest extends TestCase
     }
 
     #[Test]
-    public function doubleFretMarkersReturnsTwelfthFret(): void
+    public function double_fret_markers_returns_twelfth_fret(): void
     {
         $markers = $this->mapper->doubleFretMarkers();
 
@@ -47,7 +47,7 @@ final class FretboardMapperTest extends TestCase
     }
 
     #[Test]
-    public function mapsScaleToFretboardPositions(): void
+    public function maps_scale_to_fretboard_positions(): void
     {
         $rootNote = Note::fromName('C');
         $scale = $this->scaleGenerator->generate($rootNote, ScaleType::Major);
@@ -59,7 +59,7 @@ final class FretboardMapperTest extends TestCase
     }
 
     #[Test]
-    public function allPositionsAreInScale(): void
+    public function all_positions_are_in_scale(): void
     {
         $rootNote = Note::fromName('C');
         $scale = $this->scaleGenerator->generate($rootNote, ScaleType::Major);
@@ -74,7 +74,7 @@ final class FretboardMapperTest extends TestCase
     }
 
     #[Test]
-    public function rootNotesAreMarkedCorrectly(): void
+    public function root_notes_are_marked_correctly(): void
     {
         $rootNote = Note::fromName('C');
         $scale = $this->scaleGenerator->generate($rootNote, ScaleType::Major);
@@ -91,7 +91,7 @@ final class FretboardMapperTest extends TestCase
     }
 
     #[Test]
-    public function positionsSpanAllStrings(): void
+    public function positions_span_all_strings(): void
     {
         $rootNote = Note::fromName('C');
         $scale = $this->scaleGenerator->generate($rootNote, ScaleType::Major);
@@ -104,14 +104,14 @@ final class FretboardMapperTest extends TestCase
     }
 
     #[Test]
-    public function positionsIncludeOpenStrings(): void
+    public function positions_include_open_strings(): void
     {
         $rootNote = Note::fromName('E');
         $scale = $this->scaleGenerator->generate($rootNote, ScaleType::Major);
         $tuning = Tuning::standard();
 
         $positions = $this->mapper->mapScaleToFretboard($scale, $tuning);
-        $openPositions = array_filter($positions, fn ($p) => $p->fretNumber() === 0);
+        $openPositions = array_filter($positions, fn ($p) => 0 === $p->fretNumber());
 
         $this->assertNotEmpty($openPositions);
     }

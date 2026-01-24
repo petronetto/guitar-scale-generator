@@ -18,7 +18,7 @@ final readonly class ScaleDefinition
     {
         $intervals = array_map(
             static fn (int $s): Interval => Interval::create($s),
-            $semitones
+            $semitones,
         );
 
         return new self($type, $intervals);

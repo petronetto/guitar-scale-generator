@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 final class FretboardPositionTest extends TestCase
 {
     #[Test]
-    public function createsPositionWithAllProperties(): void
+    public function creates_position_with_all_properties(): void
     {
         $note = Note::fromName('C');
         $position = FretboardPosition::create(
@@ -31,7 +31,7 @@ final class FretboardPositionTest extends TestCase
     }
 
     #[Test]
-    public function createsNonRootPosition(): void
+    public function creates_non_root_position(): void
     {
         $note = Note::fromName('D');
         $position = FretboardPosition::create(
@@ -47,7 +47,7 @@ final class FretboardPositionTest extends TestCase
     }
 
     #[Test]
-    public function createsOpenStringPosition(): void
+    public function creates_open_string_position(): void
     {
         $note = Note::fromName('E');
         $position = FretboardPosition::create(
@@ -62,7 +62,7 @@ final class FretboardPositionTest extends TestCase
     }
 
     #[Test]
-    public function preservesNoteReference(): void
+    public function preserves_note_reference(): void
     {
         $note = Note::fromName('G');
         $position = FretboardPosition::create(

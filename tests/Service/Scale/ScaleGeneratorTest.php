@@ -21,63 +21,63 @@ final class ScaleGeneratorTest extends TestCase
     }
 
     #[Test]
-    public function generatesCMajorScale(): void
+    public function generates_c_major_scale(): void
     {
         $rootNote = Note::fromName('C');
         $scale = $this->generator->generate($rootNote, ScaleType::Major);
 
         $noteNames = array_map(
             static fn (Note $n): string => $n->name(),
-            $scale->notes()
+            $scale->notes(),
         );
 
         $this->assertSame(['C', 'D', 'E', 'F', 'G', 'A', 'B'], $noteNames);
     }
 
     #[Test]
-    public function generatesAMinorScale(): void
+    public function generates_a_minor_scale(): void
     {
         $rootNote = Note::fromName('A');
         $scale = $this->generator->generate($rootNote, ScaleType::Minor);
 
         $noteNames = array_map(
             static fn (Note $n): string => $n->name(),
-            $scale->notes()
+            $scale->notes(),
         );
 
         $this->assertSame(['A', 'B', 'C', 'D', 'E', 'F', 'G'], $noteNames);
     }
 
     #[Test]
-    public function generatesCMinorPentatonicScale(): void
+    public function generates_c_minor_pentatonic_scale(): void
     {
         $rootNote = Note::fromName('C');
         $scale = $this->generator->generate($rootNote, ScaleType::MinorPentatonic);
 
         $noteNames = array_map(
             static fn (Note $n): string => $n->name(),
-            $scale->notes()
+            $scale->notes(),
         );
 
         $this->assertSame(['C', 'D#', 'F', 'G', 'A#'], $noteNames);
     }
 
     #[Test]
-    public function generatesGBluesScale(): void
+    public function generates_g_blues_scale(): void
     {
         $rootNote = Note::fromName('G');
         $scale = $this->generator->generate($rootNote, ScaleType::Blues);
 
         $noteNames = array_map(
             static fn (Note $n): string => $n->name(),
-            $scale->notes()
+            $scale->notes(),
         );
 
         $this->assertSame(['G', 'A#', 'C', 'C#', 'D', 'F'], $noteNames);
     }
 
     #[Test]
-    public function scaleContainsRootNote(): void
+    public function scale_contains_root_note(): void
     {
         $rootNote = Note::fromName('E');
         $scale = $this->generator->generate($rootNote, ScaleType::Major);
@@ -87,7 +87,7 @@ final class ScaleGeneratorTest extends TestCase
     }
 
     #[Test]
-    public function scaleDoesNotContainNonScaleNote(): void
+    public function scale_does_not_contain_non_scale_note(): void
     {
         $rootNote = Note::fromName('C');
         $scale = $this->generator->generate($rootNote, ScaleType::Major);

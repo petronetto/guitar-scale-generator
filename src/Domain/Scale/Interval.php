@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Scale;
 
+use InvalidArgumentException;
+
 final readonly class Interval
 {
     private const int MIN_SEMITONES = 0;
@@ -13,9 +15,7 @@ final readonly class Interval
         private int $semitones,
     ) {
         if ($semitones < self::MIN_SEMITONES || $semitones > self::MAX_SEMITONES) {
-            throw new \InvalidArgumentException(
-                "Interval must be between " . self::MIN_SEMITONES . " and " . self::MAX_SEMITONES . " semitones"
-            );
+            throw new InvalidArgumentException('Interval must be between '.self::MIN_SEMITONES.' and '.self::MAX_SEMITONES.' semitones');
         }
     }
 

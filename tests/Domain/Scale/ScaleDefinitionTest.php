@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 final class ScaleDefinitionTest extends TestCase
 {
     #[Test]
-    public function createsScaleDefinitionWithType(): void
+    public function creates_scale_definition_with_type(): void
     {
         $definition = ScaleDefinition::create(ScaleType::Major, [0, 2, 4, 5, 7, 9, 11]);
 
@@ -20,7 +20,7 @@ final class ScaleDefinitionTest extends TestCase
     }
 
     #[Test]
-    public function createsScaleDefinitionWithIntervals(): void
+    public function creates_scale_definition_with_intervals(): void
     {
         $definition = ScaleDefinition::create(ScaleType::Major, [0, 2, 4, 5, 7, 9, 11]);
 
@@ -33,7 +33,7 @@ final class ScaleDefinitionTest extends TestCase
     }
 
     #[Test]
-    public function containsIntervalReturnsTrueForExistingInterval(): void
+    public function contains_interval_returns_true_for_existing_interval(): void
     {
         $definition = ScaleDefinition::create(ScaleType::Major, [0, 2, 4, 5, 7, 9, 11]);
 
@@ -43,7 +43,7 @@ final class ScaleDefinitionTest extends TestCase
     }
 
     #[Test]
-    public function containsIntervalReturnsFalseForNonExistingInterval(): void
+    public function contains_interval_returns_false_for_non_existing_interval(): void
     {
         $definition = ScaleDefinition::create(ScaleType::Major, [0, 2, 4, 5, 7, 9, 11]);
 
@@ -53,7 +53,7 @@ final class ScaleDefinitionTest extends TestCase
     }
 
     #[Test]
-    public function createsPentatonicScaleWithFiveIntervals(): void
+    public function creates_pentatonic_scale_with_five_intervals(): void
     {
         $definition = ScaleDefinition::create(ScaleType::MajorPentatonic, [0, 2, 4, 7, 9]);
 
@@ -61,7 +61,7 @@ final class ScaleDefinitionTest extends TestCase
     }
 
     #[Test]
-    public function createsBluesScaleWithSixIntervals(): void
+    public function creates_blues_scale_with_six_intervals(): void
     {
         $definition = ScaleDefinition::create(ScaleType::Blues, [0, 3, 5, 6, 7, 10]);
 

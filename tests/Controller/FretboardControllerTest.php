@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class FretboardControllerTest extends WebTestCase
 {
     #[Test]
-    public function indexPageLoadsSuccessfully(): void
+    public function index_page_loads_successfully(): void
     {
         $client = self::createClient();
         $client->request('GET', '/');
@@ -20,7 +20,7 @@ final class FretboardControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function indexPageShowsCMajorScaleByDefault(): void
+    public function index_page_shows_c_major_scale_by_default(): void
     {
         $client = self::createClient();
         $crawler = $client->request('GET', '/');
@@ -31,7 +31,7 @@ final class FretboardControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function fretboardPartialReturnsHtml(): void
+    public function fretboard_partial_returns_html(): void
     {
         $client = self::createClient();
         $client->request('GET', '/fretboard?root=A&scale=minor');
@@ -41,7 +41,7 @@ final class FretboardControllerTest extends WebTestCase
     }
 
     #[Test]
-    public function indexPageWithCustomParameters(): void
+    public function index_page_with_custom_parameters(): void
     {
         $client = self::createClient();
         $client->request('GET', '/?root=G&scale=blues');

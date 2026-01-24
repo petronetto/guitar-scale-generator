@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Tests\Domain\Fretboard;
 
 use App\Domain\Fretboard\Tuning;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 final class TuningTest extends TestCase
 {
     #[Test]
-    public function standardTuningHasSixStrings(): void
+    public function standard_tuning_has_six_strings(): void
     {
         $tuning = Tuning::standard();
 
@@ -19,7 +20,7 @@ final class TuningTest extends TestCase
     }
 
     #[Test]
-    public function standardTuningHasCorrectName(): void
+    public function standard_tuning_has_correct_name(): void
     {
         $tuning = Tuning::standard();
 
@@ -27,7 +28,7 @@ final class TuningTest extends TestCase
     }
 
     #[Test]
-    public function standardTuningHasCorrectNotes(): void
+    public function standard_tuning_has_correct_notes(): void
     {
         $tuning = Tuning::standard();
 
@@ -40,7 +41,7 @@ final class TuningTest extends TestCase
     }
 
     #[Test]
-    public function dropDTuningHasCorrectName(): void
+    public function drop_d_tuning_has_correct_name(): void
     {
         $tuning = Tuning::dropD();
 
@@ -48,7 +49,7 @@ final class TuningTest extends TestCase
     }
 
     #[Test]
-    public function dropDTuningHasCorrectNotes(): void
+    public function drop_d_tuning_has_correct_notes(): void
     {
         $tuning = Tuning::dropD();
 
@@ -61,21 +62,21 @@ final class TuningTest extends TestCase
     }
 
     #[Test]
-    public function throwsExceptionForInvalidStringNumberZero(): void
+    public function throws_exception_for_invalid_string_number_zero(): void
     {
         $tuning = Tuning::standard();
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         $tuning->noteAtString(0);
     }
 
     #[Test]
-    public function throwsExceptionForInvalidStringNumberTooHigh(): void
+    public function throws_exception_for_invalid_string_number_too_high(): void
     {
         $tuning = Tuning::standard();
 
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         $tuning->noteAtString(7);
     }

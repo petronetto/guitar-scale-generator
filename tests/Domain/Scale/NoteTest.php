@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Domain\Scale;
 
 use App\Domain\Scale\Note;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -12,7 +13,7 @@ use PHPUnit\Framework\TestCase;
 final class NoteTest extends TestCase
 {
     #[Test]
-    public function createsNoteFromValidName(): void
+    public function creates_note_from_valid_name(): void
     {
         $note = Note::fromName('C');
 
@@ -21,7 +22,7 @@ final class NoteTest extends TestCase
     }
 
     #[Test]
-    public function normalizesFlatsToSharps(): void
+    public function normalizes_flats_to_sharps(): void
     {
         $note = Note::fromName('Bb');
 
@@ -29,7 +30,7 @@ final class NoteTest extends TestCase
     }
 
     #[Test]
-    public function transposesUpCorrectly(): void
+    public function transposes_up_correctly(): void
     {
         $note = Note::fromName('C');
         $transposed = $note->transpose(5);
@@ -38,7 +39,7 @@ final class NoteTest extends TestCase
     }
 
     #[Test]
-    public function transposesDownCorrectly(): void
+    public function transposes_down_correctly(): void
     {
         $note = Note::fromName('C');
         $transposed = $note->transpose(-2);
@@ -47,7 +48,7 @@ final class NoteTest extends TestCase
     }
 
     #[Test]
-    public function wrapsAroundOctave(): void
+    public function wraps_around_octave(): void
     {
         $note = Note::fromName('G');
         $transposed = $note->transpose(7);
@@ -57,7 +58,7 @@ final class NoteTest extends TestCase
 
     #[Test]
     #[DataProvider('allNotesProvider')]
-    public function createsAllValidNotes(string $noteName, int $expectedIndex): void
+    public function creates_all_valid_notes(string $noteName, int $expectedIndex): void
     {
         $note = Note::fromName($noteName);
 
@@ -83,15 +84,15 @@ final class NoteTest extends TestCase
     }
 
     #[Test]
-    public function throwsExceptionForInvalidNote(): void
+    public function throws_exception_for_invalid_note(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         Note::fromName('X');
     }
 
     #[Test]
-    public function equalsReturnsTrueForSameNote(): void
+    public function equals_returns_true_for_same_note(): void
     {
         $noteOne = Note::fromName('C');
         $noteTwo = Note::fromName('C');
@@ -100,7 +101,7 @@ final class NoteTest extends TestCase
     }
 
     #[Test]
-    public function equalsReturnsFalseForDifferentNotes(): void
+    public function equals_returns_false_for_different_notes(): void
     {
         $noteOne = Note::fromName('C');
         $noteTwo = Note::fromName('D');

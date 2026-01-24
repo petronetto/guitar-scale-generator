@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Fretboard;
 
 use App\Domain\Scale\Note;
+use InvalidArgumentException;
 
 final readonly class Tuning
 {
@@ -49,7 +50,7 @@ final readonly class Tuning
         $index = $stringNumber - 1;
 
         if ($index < 0 || $index >= count($this->stringNotes)) {
-            throw new \InvalidArgumentException("Invalid string number: {$stringNumber}");
+            throw new InvalidArgumentException("Invalid string number: {$stringNumber}");
         }
 
         return $this->stringNotes[$index];
