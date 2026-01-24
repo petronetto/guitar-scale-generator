@@ -17,6 +17,7 @@
         <server name="SYMFONY_PHPUNIT_REMOVE" value=""/>
         <server name="SYMFONY_PHPUNIT_VERSION" value="11"/>
 
+        <env name="KERNEL_CLASS" value="App\Kernel"/>
         <env name="APP_SECRET" value="test_secret_change_me"/>
         <env name="APP_SHARE_DIR" value="var/share"/>
     </php>
