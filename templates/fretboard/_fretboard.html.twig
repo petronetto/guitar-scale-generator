@@ -113,14 +113,14 @@
         {% endif %}
     {% endfor %}
 
-    {# Strings #}
+    {# Strings (reversed: low E at bottom, high E at top) #}
     {% for string in 1..stringCount %}
         {% set stringWeight = 1 + (stringCount - string) * 0.4 %}
         <line
             x1="{{ startX - nutAreaWidth }}"
-            y1="{{ startY + (string - 1) * stringSpacing }}"
+            y1="{{ startY + (stringCount - string) * stringSpacing }}"
             x2="{{ startX + fretCount * fretWidth + 10 }}"
-            y2="{{ startY + (string - 1) * stringSpacing }}"
+            y2="{{ startY + (stringCount - string) * stringSpacing }}"
             stroke="#B8B8B8"
             stroke-width="{{ stringWeight }}"
         />
@@ -137,10 +137,11 @@
         >{{ fret }}</text>
     {% endfor %}
 
-    {# Note positions #}
+    {# Note positions (reversed to match string order) #}
     {% for position in positions %}
         {% set noteX = position.fretNumber == 0 ? startX - nutAreaWidth / 2 : startX + (position.fretNumber - 0.5) * fretWidth %}
-        {% set noteY = startY + (position.stringNumber - 1) * stringSpacing %}
+        {% set noteY = startY + (stringCount - position.stringNumber) * stringSpacing %}
+        {% set displayName = position.note.name == 'E' and position.stringNumber == stringCount ? 'e' : position.note.name %}
 
         <g class="note-indicator">
             <circle
@@ -156,7 +157,7 @@
                 text-anchor="middle"
                 font-size="10"
                 font-weight="bold"
-            >{{ position.note.name }}</text>
+            >{{ displayName }}</text>
         </g>
     {% endfor %}
 </svg>
