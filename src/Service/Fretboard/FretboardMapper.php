@@ -11,7 +11,9 @@ use App\Domain\Scale\GeneratedScale;
 final readonly class FretboardMapper
 {
     private const int FRET_COUNT = 22;
+
     private const array FRET_MARKERS = [3, 5, 7, 9, 12, 15, 17, 19, 21];
+
     private const array DOUBLE_FRET_MARKERS = [12];
 
     /** @return list<FretboardPosition> */

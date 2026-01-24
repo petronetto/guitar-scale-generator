@@ -9,6 +9,7 @@ use InvalidArgumentException;
 final readonly class Interval
 {
     private const int MIN_SEMITONES = 0;
+
     private const int MAX_SEMITONES = 11;
 
     private function __construct(

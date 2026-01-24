@@ -23,7 +23,7 @@ final class FretboardControllerTest extends WebTestCase
     public function index_page_shows_c_major_scale_by_default(): void
     {
         $client = self::createClient();
-        $crawler = $client->request('GET', '/');
+        $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('select#root-note');

@@ -16,6 +16,7 @@ use PHPUnit\Framework\TestCase;
 final class FretboardMapperTest extends TestCase
 {
     private FretboardMapper $mapper;
+
     private ScaleGenerator $scaleGenerator;
 
     protected function setUp(): void
@@ -81,7 +82,7 @@ final class FretboardMapperTest extends TestCase
         $tuning = Tuning::standard();
 
         $positions = $this->mapper->mapScaleToFretboard($scale, $tuning);
-        $rootPositions = array_filter($positions, fn ($p) => $p->isRoot());
+        $rootPositions = array_filter($positions, fn (\App\Domain\Fretboard\FretboardPosition $p): bool => $p->isRoot());
 
         $this->assertNotEmpty($rootPositions);
 
@@ -98,7 +99,7 @@ final class FretboardMapperTest extends TestCase
         $tuning = Tuning::standard();
 
         $positions = $this->mapper->mapScaleToFretboard($scale, $tuning);
-        $strings = array_unique(array_map(fn ($p) => $p->stringNumber(), $positions));
+        $strings = array_unique(array_map(fn (\App\Domain\Fretboard\FretboardPosition $p): int => $p->stringNumber(), $positions));
 
         $this->assertCount(6, $strings);
     }
@@ -111,7 +112,7 @@ final class FretboardMapperTest extends TestCase
         $tuning = Tuning::standard();
 
         $positions = $this->mapper->mapScaleToFretboard($scale, $tuning);
-        $openPositions = array_filter($positions, fn ($p) => 0 === $p->fretNumber());
+        $openPositions = array_filter($positions, fn (\App\Domain\Fretboard\FretboardPosition $p): bool => 0 === $p->fretNumber());
 
         $this->assertNotEmpty($openPositions);
     }

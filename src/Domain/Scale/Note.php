@@ -9,6 +9,7 @@ use InvalidArgumentException;
 final readonly class Note
 {
     private const array NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
     private const int SEMITONES_IN_OCTAVE = 12;
 
     private function __construct(
