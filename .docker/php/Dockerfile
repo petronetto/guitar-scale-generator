@@ -1,4 +1,4 @@
-FROM php:8.4-fpm-alpine
+FROM php:8.5-fpm-alpine
 
 RUN apk add --no-cache \
     git \
@@ -9,8 +9,7 @@ RUN apk add --no-cache \
     linux-headers \
     && docker-php-ext-install \
     intl \
-    zip \
-    opcache
+    zip
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
