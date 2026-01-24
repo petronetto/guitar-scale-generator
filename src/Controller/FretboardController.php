@@ -58,6 +58,11 @@ final class FretboardController extends AbstractController
         $scale = $this->scaleGenerator->generate($rootNote, $scaleType);
         $positions = $this->fretboardMapper->mapScaleToFretboard($scale, $tuning);
 
+        $stringNames = [];
+        for ($i = 1; $i <= $tuning->stringCount(); $i++) {
+            $stringNames[] = $tuning->noteAtString($i)->name();
+        }
+
         return [
             'rootNote' => $rootNote->name(),
             'scaleType' => $scaleType->value,
@@ -69,6 +74,7 @@ final class FretboardController extends AbstractController
             'fretMarkers' => $this->fretboardMapper->fretMarkers(),
             'doubleFretMarkers' => $this->fretboardMapper->doubleFretMarkers(),
             'stringCount' => $tuning->stringCount(),
+            'stringNames' => $stringNames,
             'scaleNotes' => array_map(
                 static fn (Note $n): string => $n->name(),
                 $scale->notes(),

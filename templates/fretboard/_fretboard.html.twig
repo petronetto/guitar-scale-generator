@@ -6,8 +6,9 @@
 {% set svgHeight = 220 %}
 {% set fretWidth = 60 %}
 {% set nutAreaWidth = 50 %}
+{% set stringLabelWidth = 30 %}
 {% set stringSpacing = 28 %}
-{% set startX = 60 %}
+{% set startX = 90 %}
 {% set startY = 30 %}
 {% set nutWidth = 6 %}
 {% set fretboardHeight = (stringCount - 1) * stringSpacing + 20 %}
@@ -34,6 +35,16 @@
             <stop offset="100%" style="stop-color:#888"/>
         </linearGradient>
     </defs>
+
+    {# String labels sidebar #}
+    <rect
+        x="{{ startX - nutAreaWidth - stringLabelWidth }}"
+        y="{{ startY - 10 }}"
+        width="{{ stringLabelWidth }}"
+        height="{{ fretboardHeight }}"
+        fill="#52525B"
+        rx="4"
+    />
 
     {# Nut area background (fret 0) #}
     <rect
@@ -111,6 +122,20 @@
                 fill="#555"
             />
         {% endif %}
+    {% endfor %}
+
+    {# String names in sidebar (reversed: low E at bottom, high E at top) #}
+    {% for string in 1..stringCount %}
+        {% set stringIndex = stringCount - string %}
+        {% set displayName = string == stringCount ? 'e' : stringNames[string - 1] %}
+        <text
+            x="{{ startX - nutAreaWidth - stringLabelWidth / 2 }}"
+            y="{{ startY + stringIndex * stringSpacing + 4 }}"
+            fill="#D4D4D8"
+            text-anchor="middle"
+            font-size="13"
+            font-weight="600"
+        >{{ displayName }}</text>
     {% endfor %}
 
     {# Strings (reversed: low E at bottom, high E at top) #}
