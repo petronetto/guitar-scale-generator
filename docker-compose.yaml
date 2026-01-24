@@ -10,10 +10,10 @@ services:
       - .:/var/www/html:cached
     working_dir: /var/www/html
     environment:
-      APP_ENV: dev
-      APP_DEBUG: 1
-      SSL_MODE: "off"
-      PHP_OPCACHE_ENABLE: 1
+      APP_ENV: ${APP_ENV:-dev}
+      APP_DEBUG: ${APP_DEBUG:-1}
+      SSL_MODE: ${SSL_MODE:-off}
+      PHP_OPCACHE_ENABLE: ${PHP_OPCACHE_ENABLE:-1}
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
