@@ -20,7 +20,7 @@
     }
 
     .note-indicator {
-        @apply cursor-pointer transition-transform hover:scale-110;
+        @apply cursor-pointer;
     }
 
     .note-root {
