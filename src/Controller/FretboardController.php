@@ -41,7 +41,11 @@ final class FretboardController extends AbstractController
 
         $viewData = $this->buildViewData($rootNoteName, $scaleTypeName);
 
-        return $this->render('fretboard/_fretboard.html.twig', $viewData);
+        $response = $this->render('fretboard/_fretboard.html.twig', $viewData);
+        $response->setSharedMaxAge(3600);
+        $response->setMaxAge(3600);
+
+        return $response;
     }
 
     /** @return array<string, mixed> */

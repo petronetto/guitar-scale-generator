@@ -7,11 +7,12 @@ namespace App\Service\Fretboard;
 use App\Domain\Fretboard\FretboardPosition;
 use App\Domain\Fretboard\Tuning;
 use App\Domain\Scale\GeneratedScale;
-use App\Domain\Scale\Note;
 
-final class FretboardMapper
+final readonly class FretboardMapper
 {
     private const int FRET_COUNT = 22;
+    private const array FRET_MARKERS = [3, 5, 7, 9, 12, 15, 17, 19, 21];
+    private const array DOUBLE_FRET_MARKERS = [12];
 
     /** @return list<FretboardPosition> */
     public function mapScaleToFretboard(GeneratedScale $scale, Tuning $tuning): array
@@ -48,19 +49,12 @@ final class FretboardMapper
     /** @return list<int> */
     public function fretMarkers(): array
     {
-        return [3, 5, 7, 9, 12, 15, 17, 19, 21];
+        return self::FRET_MARKERS;
     }
 
     /** @return list<int> */
     public function doubleFretMarkers(): array
     {
-        return [12];
-    }
-
-    public function noteAtPosition(int $stringNumber, int $fret, Tuning $tuning): Note
-    {
-        $openNote = $tuning->noteAtString($stringNumber);
-
-        return $openNote->transpose($fret);
+        return self::DOUBLE_FRET_MARKERS;
     }
 }

@@ -6,11 +6,16 @@ namespace App\Domain\Scale;
 
 final readonly class Interval
 {
+    private const int MIN_SEMITONES = 0;
+    private const int MAX_SEMITONES = 11;
+
     private function __construct(
         private int $semitones,
     ) {
-        if ($semitones < 0 || $semitones > 11) {
-            throw new \InvalidArgumentException("Interval must be between 0 and 11 semitones");
+        if ($semitones < self::MIN_SEMITONES || $semitones > self::MAX_SEMITONES) {
+            throw new \InvalidArgumentException(
+                "Interval must be between " . self::MIN_SEMITONES . " and " . self::MAX_SEMITONES . " semitones"
+            );
         }
     }
 
