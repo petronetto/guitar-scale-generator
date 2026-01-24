@@ -1,24 +1,17 @@
-FROM php:8.5-fpm-alpine
+FROM serversideup/php:8.5-frankenphp
 
-RUN apk add --no-cache \
+USER root
+
+RUN apt-get update && apt-get install -y \
     git \
     zip \
     unzip \
-    libzip-dev \
-    icu-dev \
-    linux-headers \
-    && docker-php-ext-install \
-    intl \
-    zip
+    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-RUN adduser -D -u 1000 appuser
-
 WORKDIR /var/www/html
 
-USER appuser
+USER www-data
 
-EXPOSE 9000
-
-CMD ["php-fpm"]
+EXPOSE 8080 443
