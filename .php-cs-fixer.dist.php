@@ -36,6 +36,9 @@ return (new PhpCsFixer\Config())
             'import_constants' => false,
             'import_functions' => false,
         ],
+        'fully_qualified_strict_types' => [
+            'import_symbols' => true,
+        ],
         'nullable_type_declaration_for_default_null_value' => true,
         'void_return' => true,
         'php_unit_method_casing' => ['case' => 'snake_case'],
