@@ -4,30 +4,65 @@ This file provides guidance when working with code in this repository.
 
 Guitar Scale Generator is a web application built with PHP 8.5+/Symfony 8.0 that visualizes guitar scales on a fretboard. It uses Alpine.js + Tailwind CSS for the frontend.
 
-## Commands
-
-All commands must run inside Docker. Start services first, then use `docker compose exec php` for all PHP commands.
+## Quick Start
 
 ```bash
-# Start services (port 8080)
-docker compose up -d php nginx
+# Development
+make up              # Start containers at http://localhost:8080
+make down            # Stop containers
 
-# Run all quality checks (tests, rector, phpstan, linter)
-docker compose exec php composer qa
+# Production (optimized)
+make build ENV=prod  # Build with deps & assets
+make up ENV=prod     # Start (no ports exposed)
+```
 
-# Testing
-docker compose exec php composer test            # Run PHPUnit tests
-docker compose exec php composer test-coverage   # Generate HTML coverage report
+## Commands
 
-# Static Analysis & Linting
-docker compose exec php composer phpstan         # PHPStan level 9 analysis
-docker compose exec php composer linter          # PHP CS Fixer dry-run
-docker compose exec php composer linter-fix      # Apply code style fixes
-docker compose exec php composer rector          # Rector dry-run
-docker compose exec php composer rector-fix      # Apply Rector refactorings
+All commands run through the Makefile which handles Docker orchestration:
 
-# Symfony console
-docker compose exec php bin/console
+### Container Management
+```bash
+make build           # Build dev containers
+make build ENV=prod  # Build prod (deps + assets)
+make up              # Start dev
+make up ENV=prod     # Start prod
+make down            # Stop containers
+make restart         # Restart
+make ps              # List containers
+make logs            # Follow logs
+make shell           # Access container
+```
+
+### Composer
+```bash
+make composer-install                 # Install dependencies
+make composer-require PACKAGE=vendor  # Add package
+make composer-update                  # Update all
+```
+
+### Symfony Console
+```bash
+make console CMD="cache:clear"  # Run console command
+make cc                         # Clear cache
+make debug-router               # Show routes
+```
+
+### Quality Assurance
+```bash
+make test            # PHPUnit tests
+make test-coverage   # Coverage report
+make phpstan         # Static analysis
+make rector          # Rector dry-run
+make fix             # Fix code style
+make lint            # Lint all
+make qa              # Full QA check
+```
+
+### Inside Container
+```bash
+make shell              # Enter container
+composer test           # Direct composer
+bin/console debug:router
 ```
 
 ## Architecture
@@ -42,8 +77,8 @@ Pure business logic with no framework dependencies:
 All domain objects are **immutable value objects** using `readonly` classes with private constructors and static factory methods (`create()`, `from*()`).
 
 ### Service Layer (`src/Service/`)
-- `ScaleGenerator`: Generates scale notes from root note and scale type
-- `ScaleRepository`: In-memory repository for scale definitions (no database)
+- `ScaleGenerator`: Generates scale notes from root + scale type
+- `ScaleRepository`: In-memory repository for scale definitions
 - `FretboardMapper`: Maps scales to fretboard positions (22 frets × 6 strings)
 
 ### HTTP Layer (`src/Controller/`)
@@ -52,9 +87,9 @@ Single controller (`FretboardController`) with two routes:
 - `GET /fretboard` - AJAX partial for fretboard updates
 
 ### Frontend (`assets/`, `templates/`)
-- Alpine.js controller handles interactivity and URL state management
-- Tailwind CSS with custom fretboard color theme
-- HTMX-like pattern: fetches `/fretboard` endpoint for partial updates
+- Alpine.js for interactivity and URL state
+- Tailwind CSS with custom fretboard theme
+- Partial updates via `/fretboard` endpoint
 
 ## Code Patterns
 
@@ -64,19 +99,34 @@ Single controller (`FretboardController`) with two routes:
 - **Early returns**: Minimal nesting, guard clauses over if-else chains
 - **Behavior over data**: Domain objects expose behavior, not raw properties
 
+## Docker Setup
+
+Multi-stage builds with dev/prod configurations:
+
+**Development:**
+- Ports: 8080, 443
+- Volume mounted (live reload)
+- Debug enabled
+
+**Production:**
+- Dependencies installed (--no-dev)
+- Assets built & minified
+- Cache warmed & optimized
+- No ports (use reverse proxy)
+- No volumes
+
 ## Testing
 
-74 tests with 297 assertions covering all layers:
-- `tests/Domain/`: Unit tests for value objects
-- `tests/Service/`: Unit tests for services
-- `tests/Controller/`: Integration tests for HTTP endpoints
+Full test suite: 74 tests, 297 assertions
 
-Run a single test file:
-```bash
-docker compose exec php ./vendor/bin/phpunit tests/Domain/Scale/NoteTest.php
-```
+Structure:
+- `tests/Domain/` - Value object units
+- `tests/Service/` - Service layer units
+- `tests/Controller/` - HTTP integration
 
-Run a single test method:
+Run specific tests:
 ```bash
-docker compose exec php ./vendor/bin/phpunit --filter testCreateValidNote
+make shell
+./vendor/bin/phpunit tests/Domain/Scale/NoteTest.php
+./vendor/bin/phpunit --filter testCreateValidNote
 ```

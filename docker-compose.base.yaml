@@ -3,14 +3,7 @@ services:
     build:
       context: .
       dockerfile: .docker/php/Dockerfile
-    ports:
-      - "8080:8080"
-      - "443:443"
-    volumes:
-      - .:/var/www/html:cached
     working_dir: /var/www/html
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     healthcheck:
       test: ["CMD", "curl", "--insecure", "--silent", "--location", "--fail", "http://localhost:8080/"]
       interval: 10s

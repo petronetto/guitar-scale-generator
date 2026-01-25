@@ -1,4 +1,4 @@
-.PHONY: help build up down start stop restart ps logs shell composer console test lint fix phpstan rector clean
+.PHONY: help build build-quick up down start stop restart ps logs show-config shell composer console test lint fix phpstan rector clean
 
 # Colors for terminal output
 BLUE := \033[0;34m
@@ -7,40 +7,68 @@ YELLOW := \033[0;33m
 RED := \033[0;31m
 NC := \033[0m # No Color
 
-# Docker compose command
-DOCKER_COMPOSE := docker-compose
+# Environment (default: dev)
+ENV ?= dev
+
+# Docker compose command with environment-specific files
+ifeq ($(ENV),prod)
+    DOCKER_COMPOSE := docker-compose -f docker-compose.base.yaml -f docker-compose.prod.yaml
+else
+    DOCKER_COMPOSE := docker-compose -f docker-compose.base.yaml -f docker-compose.dev.yaml
+endif
+
 DOCKER_EXEC := $(DOCKER_COMPOSE) exec php
 CONSOLE := $(DOCKER_EXEC) php bin/console
 
 ##@ General
 
 help: ## Display this help message
-	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make $(BLUE)<target>$(NC)\n"} /^[a-zA-Z_-]+:.*?##/ { printf "  $(BLUE)%-20s$(NC) %s\n", $$1, $$2 } /^##@/ { printf "\n$(YELLOW)%s$(NC)\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make $(BLUE)<target>$(NC) [ENV=dev|prod]\n"} /^[a-zA-Z_-]+:.*?##/ { printf "  $(BLUE)%-20s$(NC) %s\n", $$1, $$2 } /^##@/ { printf "\n$(YELLOW)%s$(NC)\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
+	@echo ""
+	@echo "$(YELLOW)Environment:$(NC)"
+	@echo "  Current: $(GREEN)$(ENV)$(NC)"
+	@echo "  Override with: $(BLUE)make <target> ENV=prod$(NC)"
+	@echo ""
 
 ##@ Docker Container Management
 
 build: ## Build Docker containers
-	@echo "$(GREEN)Building Docker containers...$(NC)"
+	@echo "$(GREEN)Building Docker containers [$(ENV)]...$(NC)"
+	@if [ "$(ENV)" = "prod" ]; then \
+		echo "$(YELLOW)Production build includes:$(NC)"; \
+		echo "  - Installing Composer packages (--no-dev)"; \
+		echo "  - Building Tailwind CSS assets"; \
+		echo "  - Optimizing autoloader"; \
+		echo "  - Warming up production cache"; \
+		echo "  - Removing test files"; \
+	fi
 	$(DOCKER_COMPOSE) build --no-cache
 
+build-quick: ## Build Docker containers without cache clearing
+	@echo "$(GREEN)Quick building Docker containers [$(ENV)]...$(NC)"
+	$(DOCKER_COMPOSE) build
+
 up: ## Start Docker containers in detached mode
-	@echo "$(GREEN)Starting Docker containers...$(NC)"
+	@echo "$(GREEN)Starting Docker containers [$(ENV)]...$(NC)"
 	$(DOCKER_COMPOSE) up -d
+	@if [ "$(ENV)" = "dev" ]; then \
+		echo "$(BLUE)Application is running at http://localhost:8080$(NC)"; \
+	fi
 
 down: ## Stop and remove Docker containers
-	@echo "$(YELLOW)Stopping Docker containers...$(NC)"
+	@echo "$(YELLOW)Stopping Docker containers [$(ENV)]...$(NC)"
 	$(DOCKER_COMPOSE) down
 
 start: ## Start existing Docker containers
-	@echo "$(GREEN)Starting Docker containers...$(NC)"
+	@echo "$(GREEN)Starting Docker containers [$(ENV)]...$(NC)"
 	$(DOCKER_COMPOSE) start
 
 stop: ## Stop Docker containers without removing them
-	@echo "$(YELLOW)Stopping Docker containers...$(NC)"
+	@echo "$(YELLOW)Stopping Docker containers [$(ENV)]...$(NC)"
 	$(DOCKER_COMPOSE) stop
 
 restart: ## Restart Docker containers
-	@echo "$(YELLOW)Restarting Docker containers...$(NC)"
+	@echo "$(YELLOW)Restarting Docker containers [$(ENV)]...$(NC)"
 	$(DOCKER_COMPOSE) restart
 
 ps: ## List running Docker containers
@@ -48,6 +76,10 @@ ps: ## List running Docker containers
 
 logs: ## Show Docker container logs (use: make logs SERVICE=php)
 	@$(DOCKER_COMPOSE) logs -f $(SERVICE)
+
+show-config: ## Show merged Docker Compose configuration
+	@echo "$(BLUE)Docker Compose configuration for [$(ENV)]:$(NC)"
+	@$(DOCKER_COMPOSE) config
 
 shell: ## Access PHP container shell
 	@echo "$(BLUE)Accessing PHP container...$(NC)"
@@ -150,8 +182,15 @@ clean-all: clean down ## Full cleanup: remove cache, logs, and stop containers
 ##@ Project Setup
 
 setup: build up composer-install ## Initial project setup (build, start, install dependencies)
-	@echo "$(GREEN)Project setup complete!$(NC)"
-	@echo "$(BLUE)Application is running at http://localhost:8080$(NC)"
+	@echo "$(GREEN)Project setup complete [$(ENV)]!$(NC)"
+	@if [ "$(ENV)" = "dev" ]; then \
+		echo "$(BLUE)Application is running at http://localhost:8080$(NC)"; \
+	fi
 
 init: setup cache-warmup ## Initialize project (setup + cache warmup)
-	@echo "$(GREEN)Project initialized successfully!$(NC)"
+	@echo "$(GREEN)Project initialized successfully [$(ENV)]!$(NC)"
+
+deploy-prod: ## Deploy production containers (shortcut for ENV=prod)
+	@$(MAKE) ENV=prod build
+	@$(MAKE) ENV=prod up
+	@echo "$(GREEN)Production deployment complete!$(NC)"

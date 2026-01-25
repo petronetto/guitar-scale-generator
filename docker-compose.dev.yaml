@@ -1,0 +1,13 @@
+services:
+  php:
+    build:
+      target: development
+    ports:
+      - "8080:8080"
+      - "443:443"
+    volumes:
+      - .:/var/www/html:cached
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - APP_ENV=dev

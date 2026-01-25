@@ -1,9 +1,48 @@
+# Git
 .git
+.github
+.gitignore
+
+# IDE
 .idea
 .vscode
-node_modules
-var
-vendor
+.claude
+*.swp
+*.swo
+*~
+
+# Dependencies
+vendor/
+node_modules/
+
+# Cache and logs
+var/cache/*
+var/log/*
+var/sessions/*
+.php-cs-fixer.cache
+.phpunit.result.cache
+
+# Tests
+tests/
+phpunit.xml.dist
+phpstan.dist.neon
+rector.php
+.php-cs-fixer.dist.php
+
+# Docker
+.docker
+docker-compose*.yaml
+Dockerfile*
+
+# Documentation
+README.md
+DOCKER.md
+AGENTS.md
+
+# Build artifacts
+*.backup
+
+# Environment
 .env.local
 .env.*.local
 *.log
