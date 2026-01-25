@@ -181,16 +181,13 @@ clean-all: clean down ## Full cleanup: remove cache, logs, and stop containers
 
 ##@ Project Setup
 
-setup: build up composer-install ## Initial project setup (build, start, install dependencies)
-	@echo "$(GREEN)Project setup complete [$(ENV)]!$(NC)"
+init: build up composer-install cache-warmup ## Full project initialization
+	@echo "$(GREEN)Project initialized [$(ENV)]!$(NC)"
 	@if [ "$(ENV)" = "dev" ]; then \
 		echo "$(BLUE)Application is running at http://localhost:8080$(NC)"; \
 	fi
 
-init: setup cache-warmup ## Initialize project (setup + cache warmup)
-	@echo "$(GREEN)Project initialized successfully [$(ENV)]!$(NC)"
-
-deploy-prod: ## Deploy production containers (shortcut for ENV=prod)
+deploy-prod: ## Deploy production (shortcut for ENV=prod)
 	@$(MAKE) ENV=prod build
 	@$(MAKE) ENV=prod up
 	@echo "$(GREEN)Production deployment complete!$(NC)"
