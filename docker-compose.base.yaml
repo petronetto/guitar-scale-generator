@@ -5,7 +5,7 @@ services:
       dockerfile: .docker/php/Dockerfile
     working_dir: /var/www/html
     healthcheck:
-      test: ["CMD", "curl", "--insecure", "--silent", "--location", "--fail", "http://localhost:8080/"]
+      test: ["CMD", "curl", "--insecure", "--silent", "--location", "--fail", "http://localhost:8080/health"]
       interval: 10s
       timeout: 3s
       start_period: 60s
