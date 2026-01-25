@@ -61,6 +61,9 @@ USER www-data
 # Build Tailwind CSS assets
 RUN php bin/console tailwind:build --minify || echo "Tailwind build completed"
 
+# Compile AssetMapper assets to public/assets/
+RUN php bin/console asset-map:compile
+
 # Set environment to production
 ENV APP_ENV=prod
 ARG APP_DEBUG=0
