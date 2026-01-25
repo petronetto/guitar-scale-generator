@@ -1,8 +1,11 @@
 services:
-  php:
+  app:
     build:
       target: production
     restart: unless-stopped
     environment:
-      - APP_ENV=prod
-      - APP_DEBUG=0
+      APP_ENV: prod
+      DEFAULT_URI: https://${SERVICE_FQDN_GSG}
+      APP_DEBUG: 0
+      SSL_MODE: ${SSL_MODE?}
+      PHP_OPCACHE_ENABLE: ${PHP_OPCACHE_ENABLE:-1}

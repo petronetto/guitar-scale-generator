@@ -17,7 +17,7 @@ else
     DOCKER_COMPOSE := docker-compose -f docker-compose.base.yaml -f docker-compose.dev.yaml
 endif
 
-DOCKER_EXEC := $(DOCKER_COMPOSE) exec php
+DOCKER_EXEC := $(DOCKER_COMPOSE) exec app
 CONSOLE := $(DOCKER_EXEC) php bin/console
 
 ##@ General
