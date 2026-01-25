@@ -31,6 +31,10 @@ RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
 
 USER www-data
 
+# Accept DEFAULT_URI as build argument and set as environment variable
+ARG DEFAULT_URI=http://localhost
+ENV DEFAULT_URI=${DEFAULT_URI}
+
 # Copy composer files
 COPY --chown=www-data:www-data composer.json composer.lock symfony.lock ./
 
@@ -56,6 +60,8 @@ RUN php bin/console tailwind:build --minify || echo "Tailwind build completed"
 
 # Set environment to production
 ENV APP_ENV=prod
+ARG APP_DEBUG=0
+ENV APP_DEBUG=${APP_DEBUG}
 
 # Clean up unnecessary files
 USER root
