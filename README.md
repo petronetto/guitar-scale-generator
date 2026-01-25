@@ -1,132 +1,126 @@
-This file provides guidance when working with code in this repository.
+# Guitar Scale Generator
 
-## Project Overview
+A modern, interactive web application built with **PHP 8.5** and **Symfony 8.0** that visualizes guitar scales on a fretboard. This project demonstrates Domain-Driven Design (DDD) principles, strict typing, and a clean architecture.
 
-Guitar Scale Generator is a web application built with PHP 8.5+/Symfony 8.0 that visualizes guitar scales on a fretboard. It uses Alpine.js + Tailwind CSS for the frontend.
+## 🌟 Features
 
-## Quick Start
+- **Interactive Fretboard**: Visualize scales across the entire fretboard (22 frets).
+- **Scale Variety**: Support for multiple scale types including Major, Minor, Pentatonics, and more.
+- **Key Selection**: dynamic root note selection to generate scales in any key.
+- **Visual Cues**: Distinct highlighting for Root notes vs. Scale notes.
+- **Responsive Design**: Built with Tailwind CSS for a modern, mobile-friendly interface.
+- **Instant Updates**: Powered by Alpine.js for seamless, non-blocking UI updates.
 
+## 📋 Requirements
+
+- **Docker** and **Docker Compose**
+- **Make** (optional, but recommended for running commands)
+
+## 🚀 Quick Start
+
+The easiest way to get started is using the provided `Makefile`.
+
+### 1. Start the Application
 ```bash
-# Development
-make up              # Start containers at http://localhost:8080
-make down            # Stop containers
+make up
+```
+This will build the Docker containers and start the application in development mode.
+Access the app at: **http://localhost:8080**
 
-# Production (optimized)
-make build ENV=prod  # Build with deps & assets
-make up ENV=prod     # Start (no ports exposed)
+### 2. Stop the Application
+```bash
+make down
 ```
 
-## Commands
+## 🛠️ Development Workflow
 
-All commands run through the Makefile which handles Docker orchestration:
+All development commands are orchestrated via the `Makefile`.
 
 ### Container Management
 ```bash
 make build           # Build dev containers
-make build ENV=prod  # Build prod (deps + assets)
-make up              # Start dev
-make up ENV=prod     # Start prod
+make up              # Start dev environment
 make down            # Stop containers
-make restart         # Restart
-make ps              # List containers
-make logs            # Follow logs
-make shell           # Access container
+make restart         # Restart containers
+make logs            # Follow container logs
+make shell           # Open a shell inside the PHP container
 ```
 
-### Composer
+### Dependency Management
 ```bash
 make composer-install                 # Install dependencies
-make composer-require PACKAGE=vendor  # Add package
-make composer-update                  # Update all
+make composer-require PACKAGE=vendor  # Add a package
+make composer-update                  # Update all packages
 ```
 
-### Symfony Console
+### Code Quality & Testing
 ```bash
-make console CMD="cache:clear"  # Run console command
-make cc                         # Clear cache
-make debug-router               # Show routes
+make qa              # Run full Quality Assurance suite (Lint + Test)
+make test            # Run PHPUnit tests
+make test-coverage   # Generate HTML coverage report
+make phpstan         # Run static analysis
+make fix             # Auto-fix code style issues (PHP-CS-Fixer)
+make lint            # Check code style without fixing
 ```
 
-### Quality Assurance
+### Production Build
+To test the production build locally:
 ```bash
-make test            # PHPUnit tests
-make test-coverage   # Coverage report
-make phpstan         # Static analysis
-make rector          # Rector dry-run
-make fix             # Fix code style
-make lint            # Lint all
-make qa              # Full QA check
+make build ENV=prod  # Build optimized images (no dev deps, assets built)
+make up ENV=prod     # Start in production mode
 ```
 
-### Inside Container
-```bash
-make shell              # Enter container
-composer test           # Direct composer
-bin/console debug:router
-```
+## 🏗️ Architecture
 
-## Architecture
-
-This codebase follows Domain-Driven Design with strict separation of concerns:
+This codebase follows **Domain-Driven Design (DDD)** with strict separation of concerns:
 
 ### Domain Layer (`src/Domain/`)
-Pure business logic with no framework dependencies:
-- **Scale/**: Music theory - `Note`, `Interval`, `ScaleType`, `GeneratedScale`, `ScaleDefinition`
-- **Fretboard/**: Guitar domain - `Tuning`, `FretboardPosition`
+Pure business logic with **no framework dependencies**.
+- **Scale/**: Music theory concepts (`Note`, `Interval`, `ScaleType`, `GeneratedScale`, `ScaleDefinition`).
+- **Fretboard/**: Guitar mechanics (`Tuning`, `FretboardPosition`).
 
-All domain objects are **immutable value objects** using `readonly` classes with private constructors and static factory methods (`create()`, `from*()`).
+All domain objects are **immutable value objects**, utilizing PHP 8.2+ `readonly` classes and static factory methods.
 
 ### Service Layer (`src/Service/`)
-- `ScaleGenerator`: Generates scale notes from root + scale type
-- `ScaleRepository`: In-memory repository for scale definitions
-- `FretboardMapper`: Maps scales to fretboard positions (22 frets × 6 strings)
+- `ScaleGenerator`: Orchestrates the creation of scales from a Root Note and Scale Type.
+- `FretboardMapper`: Maps abstract musical scales onto the physical grid of a guitar fretboard.
+- `ScaleRepository`: Provides access to scale definitions.
 
 ### HTTP Layer (`src/Controller/`)
-Single controller (`FretboardController`) with two routes:
-- `GET /` - Main page render
-- `GET /fretboard` - AJAX partial for fretboard updates
+A slim controller (`FretboardController`) that handles requests and delegates logic to services.
+- `GET /`: Renders the main application shell.
+- `GET /fretboard`: Handles AJAX requests for partial page updates (HTMX-style interactions using Alpine.js).
 
-### Frontend (`assets/`, `templates/`)
-- Alpine.js for interactivity and URL state
-- Tailwind CSS with custom fretboard theme
-- Partial updates via `/fretboard` endpoint
+### Frontend
+- **Alpine.js**: Handles client-side reactivity and fetching partials.
+- **Tailwind CSS**: Utility-first styling with a custom configuration for the fretboard UI.
 
-## Code Patterns
+## 🧩 Code Patterns
 
-- **Strict types everywhere**: `declare(strict_types=1)` in all files
-- **No getters/setters**: Methods like `name()`, `semitoneIndex()` expose data
-- **Factory pattern**: Static constructors (`Note::create('C')`, `Interval::fromSemitones(7)`)
-- **Early returns**: Minimal nesting, guard clauses over if-else chains
-- **Behavior over data**: Domain objects expose behavior, not raw properties
+- **Strict Typing**: `declare(strict_types=1)` enables robust type safety.
+- **Immutable Objects**: State changes result in new objects, preventing side effects.
+- **Factory Pattern**: Static constructors (e.g., `Note::create('C')`) ensure valid object state.
+- **Guard Clauses**: Early returns reduce nesting and improve readability.
+- **Rich Domain Model**: Logic resides in domain objects, not services or controllers.
 
-## Docker Setup
+## 🧪 Testing
 
-Multi-stage builds with dev/prod configurations:
+The project maintains a high standard of code quality with a comprehensive test suite.
 
-**Development:**
-- Ports: 8080, 443
-- Volume mounted (live reload)
-- Debug enabled
-
-**Production:**
-- Dependencies installed (--no-dev)
-- Assets built & minified
-- Cache warmed & optimized
-- No ports (use reverse proxy)
-- No volumes
-
-## Testing
-
-Full test suite: 74 tests, 297 assertions
-
-Structure:
-- `tests/Domain/` - Value object units
-- `tests/Service/` - Service layer units
-- `tests/Controller/` - HTTP integration
+- **Unit Tests**: Cover Domain logic and Services (`tests/Domain`, `tests/Service`).
+- **Integration Tests**: Verify Controller responses (`tests/Controller`).
 
 Run specific tests:
 ```bash
+# Run all tests
+make test
+
+# Run a specific test file
 make shell
 ./vendor/bin/phpunit tests/Domain/Scale/NoteTest.php
-./vendor/bin/phpunit --filter testCreateValidNote
 ```
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
