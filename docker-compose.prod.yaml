@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       APP_ENV: prod
-      DEFAULT_URI: https://${SERVICE_FQDN_GSG}
+      DEFAULT_URI: https://${SERVICE_FQDN_APP}
       APP_DEBUG: 0
       SSL_MODE: ${SSL_MODE?}
       PHP_OPCACHE_ENABLE: ${PHP_OPCACHE_ENABLE:-1}
