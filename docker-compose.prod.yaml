@@ -9,3 +9,4 @@ services:
       APP_DEBUG: 0
       SSL_MODE: ${SSL_MODE?}
       PHP_OPCACHE_ENABLE: ${PHP_OPCACHE_ENABLE:-1}
+      LOG_OUTPUT_LEVEL: ${LOG_OUTPUT_LEVEL:-error}
