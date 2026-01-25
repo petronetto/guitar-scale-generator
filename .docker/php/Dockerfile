@@ -47,6 +47,9 @@ COPY --chown=www-data:www-data . .
 # Generate optimized autoloader
 RUN composer dump-autoload --optimize --classmap-authoritative
 
+# Install importmap vendor assets (AlpineJS, etc.)
+RUN php bin/console importmap:install
+
 # Install Tailwind CSS standalone CLI
 USER root
 RUN curl -sLO https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64 \
